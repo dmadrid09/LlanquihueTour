@@ -15,17 +15,26 @@ Proyecto que inicia la digitalización para Llanquihue Tour para poder organizar
 
 ## 🧱 Estructura general del proyecto
 
-```plaintext
-📁 src/
-├── cl.duoc.llanquihuetour/
-│   ├── ui/         # Clase principal (Main) que ejecuta el programa y aplica filtros
-│   ├── model/      # Clases de dominio (Persona, Cliente, Direccion)
-│   ├── data/       # Clase GestorDatos (lectura de archivos y almacenamiento en ArrayList)
-├── resources/      # Archivo fuente de datos (clientes.txt)
-```
-## ⚙️ Instrucciones para clonar y ejecutar el proyecto
-Clonar este repositorio en el equipo local o descargarlo como archivo ZIP.
+## Estructura del proyecto y responsabilidades
 
+```text
+src/main/
+├── java/cl/duoc/llanquihuetour/
+│   ├── model/
+│   │   ├── Direccion.java        # Entidad de dirección (composición)
+│   │   ├── Persona.java          # Superclase base con atributos comunes
+│   │   └── Cliente.java          # Subclase que hereda de Persona
+│   ├── data/
+│   │   └── GestorDatos.java      # Lectura UTF-8 de clientes.txt, control de errores y duplicados
+│   ├── service/
+│   │   └── GestorClientes.java   # Lógica de negocio (listado y filtrado por nacionalidad)
+│   ├── util/
+│   │   └── Validador.java        # Reglas de validación reutilizables centralizadas
+│   └── ui/
+│       └── Main.java             # Punto de entrada y coordinación por consola
+└── resources/
+└── clientes.txt              # Archivo fuente de datos de clientes
+```
 Abrir el proyecto utilizando el entorno de desarrollo IntelliJ IDEA.
 
 Asegurarse de que el archivo clientes.txt se encuentre correctamente posicionado dentro de la carpeta src/resources/.

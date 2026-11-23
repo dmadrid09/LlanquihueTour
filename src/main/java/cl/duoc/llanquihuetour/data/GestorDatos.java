@@ -2,6 +2,7 @@ package cl.duoc.llanquihuetour.data;
 
 import cl.duoc.llanquihuetour.model.Cliente;
 import cl.duoc.llanquihuetour.model.Direccion;
+import cl.duoc.llanquihuetour.util.Validador;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -21,13 +22,13 @@ public class GestorDatos {
 
             while ((linea = lector.readLine()) != null) {
                 contador++;
-                if (linea.isBlank()) {
+                if (!Validador.esTextoValido(linea)) {
                     continue;
                 }
                 String[] campos = linea.split(";", -1);
-                if (campos.length != 8) {
-                    System.out.println(" cliente con flata de datos " + " numero cliente: " + contador + " no se agendo ");
-
+                if (!Validador.tieneCantidadCampos(campos, 8)) {
+                    System.out.println("Cliente con falta de datos - número línea: " + contador);
+                    continue;
                 }
                 try {
                     String nombre = campos[0].trim();

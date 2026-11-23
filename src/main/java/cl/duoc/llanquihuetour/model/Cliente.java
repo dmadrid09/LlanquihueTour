@@ -1,13 +1,22 @@
 package cl.duoc.llanquihuetour.model;
+
+import cl.duoc.llanquihuetour.util.Validador;
+
 // Clase cliente con herencia de la clase persona
-public class Cliente extends Persona{
+public class Cliente extends Persona {
     private String nacionalidad;
     private String idioma;
 
-    public Cliente(String nombre, String telefono, Direccion direccion, String rut, String nacionalidad, String idioma) {
+
+    public Cliente() {
+        super();
+    }
+
+    public Cliente(String nombre, String telefono, Direccion direccion, String rut,
+                   String nacionalidad, String idioma) {
         super(nombre, telefono, direccion, rut);
-        this.nacionalidad = nacionalidad;
-        this.idioma = idioma;
+        this.nacionalidad = Validador.exigirTextoNoVacio(nacionalidad, "nacionalidad");
+        this.idioma = Validador.exigirTextoNoVacio(idioma, "idioma");
     }
 
     public String getNacionalidad() {

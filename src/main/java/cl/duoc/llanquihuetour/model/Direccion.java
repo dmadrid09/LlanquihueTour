@@ -1,14 +1,20 @@
 package cl.duoc.llanquihuetour.model;
+
+import cl.duoc.llanquihuetour.util.Validador;
+
 //Clase direccion para composicion de la clase persona
 public class Direccion {
     private String calle;
     private String numero;
-    private String Comuna;
+    private String comuna;
+
+    public Direccion() {
+    }
 
     public Direccion(String calle, String numero, String comuna) {
-        this.calle = calle;
-        this.numero = numero;
-        Comuna = comuna;
+        this.calle = Validador.exigirTextoNoVacio(calle, "calle");
+        this.numero = Validador.exigirTextoNoVacio(numero, "número");
+        this.comuna = Validador.exigirTextoNoVacio(comuna, "comuna");
     }
 
     public String getCalle() {
@@ -20,11 +26,11 @@ public class Direccion {
     }
 
     public String getComuna() {
-        return Comuna;
+        return comuna;
     }
 
     public void setComuna(String comuna) {
-        Comuna = comuna;
+        this.comuna = comuna;
     }
 
     public String getNumero() {
@@ -40,7 +46,7 @@ public class Direccion {
         return "Direccion = " +
                 "calle = " + calle + '\'' +
                 ", numero = " + numero + '\'' +
-                ", Comuna = " + Comuna + '\'';
+                ", Comuna = " + comuna + '\'';
     }
 }
 
