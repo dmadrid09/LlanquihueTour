@@ -1,4 +1,4 @@
-# 🧠 Evaluacion Sumativa 1 – Desarrollo Orientado a Objetos I
+# 🧠 Evaluacion Formativa Semana6 "jerarquia de clases y herencia simple" – Desarrollo Orientado a Objetos I
 
 ## 👤 Autor del proyecto
 - **Nombre completo:** Daniel Madrid Pérez
@@ -10,31 +10,34 @@
 
 ## 📘 Descripción general del sistema
 Proyecto que inicia la digitalización para Llanquihue Tour para poder organizar sus reservas turísticas y gestionar clientes. La aplicación automatiza la carga de datos leyendo un archivo de texto plano (`clientes.txt`), estructura la información en objetos mediante Programación Orientada a Objetos, y aplica validaciones y filtros dinámicos.
-
+Esta semana se amplió LlanquihueTourApp incorporando una jerarquía de clases con herencia simple (extends) para modelar los distintos servicios turísticos ofrecidos
 ---
 
 ## 🧱 Estructura general del proyecto
-
-## Estructura del proyecto y responsabilidades
 
 ```text
 src/main/
 ├── java/cl/duoc/llanquihuetour/
 │   ├── model/
-│   │   ├── Direccion.java        # Entidad de dirección (composición)
-│   │   ├── Persona.java          # Superclase base con atributos comunes
-│   │   └── Cliente.java          # Subclase que hereda de Persona
+│   │   ├── Direccion.java          # Entidad de dirección (composición)
+│   │   ├── Persona.java            # Superclase base con atributos comunes de persona
+│   │   ├── Cliente.java            # Subclase que hereda de Persona
+│   │   ├── ServicioTuristico.java  # Superclase con nombre y duracionHoras
+│   │   ├── RutaGastronomica.java   # Subclase con numeroDeParadas
+│   │   ├── PaseoLacustre.java      # Subclase con tipoEmbarcacion
+│   │   └── ExcursionCultural.java  # Subclase con lugarHistorico
 │   ├── data/
-│   │   └── GestorDatos.java      # Lectura UTF-8 de clientes.txt, control de errores y duplicados
+│   │   ├── GestorDatos.java        # Lectura UTF-8 de clientes.txt, control de errores y duplicados
+│   │   └── GestorServicios.java    # Instanciación de servicios turísticos 
 │   ├── service/
-│   │   └── GestorClientes.java   # Lógica de negocio (listado y filtrado por nacionalidad)
+│   │   └── GestorClientes.java     # Lógica de negocio (listado y filtrado por nacionalidad)
 │   ├── util/
-│   │   └── Validador.java        # Reglas de validación reutilizables centralizadas
+│   │   └── Validador.java          # Reglas de validación reutilizables centralizadas
 │   └── ui/
-│       └── Main.java             # Punto de entrada y coordinación por consola
+│       └── Main.java               # Punto de entrada y coordinación por consola
 └── resources/
-└── clientes.txt              # Archivo fuente de datos de clientes
-```
+    └── clientes.txt                # Archivo fuente de datos de clientes
+   ``` 
 Abrir el proyecto utilizando el entorno de desarrollo IntelliJ IDEA.
 
 Asegurarse de que el archivo clientes.txt se encuentre correctamente posicionado dentro de la carpeta src/resources/.
