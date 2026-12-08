@@ -5,13 +5,9 @@ import cl.duoc.llanquihuetour.util.Validador;
 public class RutaGastronomica extends ServicioTuristico {
     private int numeroParadas;
 
-    public RutaGastronomica(String saboresDelSur, int i) {
-    }
-
-    public RutaGastronomica(String nombre,double duracionHoras, int numeroParadas) {
+    public RutaGastronomica(String nombre, double duracionHoras, int numeroParadas) {
         super(nombre, duracionHoras);
-        Validador.exigirNumerosPositivos(numeroParadas,"numero de paradas");
-        this.numeroParadas = numeroParadas;
+        setNumeroParadas(numeroParadas);
     }
 
     public int getNumeroParadas() {
@@ -19,12 +15,21 @@ public class RutaGastronomica extends ServicioTuristico {
     }
 
     public void setNumeroParadas(int numeroParadas) {
+        Validador.exigirNumerosPositivos(numeroParadas, "número de paradas");
         this.numeroParadas = numeroParadas;
     }
+
 
     @Override
     public String toString() {
         return " Ruta Gastronomica " + super.toString() +
-                " | Numero de Paradas " + numeroParadas;
+                " | Numero de Paradas : " + numeroParadas;
+    }
+
+    @Override
+    public void mostrarInformacion() {
+        System.out.println("Ruta Gastronómica: " + getNombre()
+                + " | Duración: " + getDuracionHoras() + " hrs"
+                + " | Número de Paradas: " + numeroParadas);
     }
 }

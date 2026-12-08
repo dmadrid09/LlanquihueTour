@@ -12,9 +12,9 @@ public class Direccion {
     }
 
     public Direccion(String calle, String numero, String comuna) {
-        this.calle = Validador.exigirTextoNoVacio(calle, "calle");
-        this.numero = Validador.exigirTextoNoVacio(numero, "número");
-        this.comuna = Validador.exigirTextoNoVacio(comuna, "comuna");
+        setCalle(calle);
+        setNumero(numero);
+        setComuna(comuna);
     }
 
     public String getCalle() {
@@ -22,7 +22,7 @@ public class Direccion {
     }
 
     public void setCalle(String calle) {
-        this.calle = calle;
+        this.calle = Validador.exigirTextoNoVacio(calle, "calle");
     }
 
     public String getComuna() {
@@ -30,7 +30,7 @@ public class Direccion {
     }
 
     public void setComuna(String comuna) {
-        this.comuna = comuna;
+        this.comuna = Validador.exigirTextoNoVacio(comuna, "comuna");
     }
 
     public String getNumero() {
@@ -38,7 +38,7 @@ public class Direccion {
     }
 
     public void setNumero(String numero) {
-        this.numero = numero;
+        this.numero = Validador.exigirTextoNoVacio(numero, "número");
     }
 
     @Override

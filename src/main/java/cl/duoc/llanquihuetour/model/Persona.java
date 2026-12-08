@@ -13,13 +13,10 @@ public class Persona {
     }
 
     public Persona(String nombre, String telefono, Direccion direccion, String rut) {
-        this.nombre = Validador.exigirTextoNoVacio(nombre, "nombre");
-        this.telefono = Validador.exigirTextoNoVacio(telefono, "teléfono");
-        if (direccion == null) {
-            throw new IllegalArgumentException("La dirección no puede ser nula.");
-        }
-        this.direccion = direccion;
-        this.rut = Validador.exigirTextoNoVacio(rut, "RUT");
+        setNombre(nombre);
+        setTelefono(telefono);
+        setDireccion(direccion);
+        setRut(rut);
     }
 
     public String getNombre() {
@@ -27,7 +24,7 @@ public class Persona {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        this.nombre = Validador.exigirTextoNoVacio(nombre, "nombre");
     }
 
     public Direccion getDireccion() {
@@ -35,6 +32,9 @@ public class Persona {
     }
 
     public void setDireccion(Direccion direccion) {
+        if (direccion == null) {
+            throw new IllegalArgumentException("La dirección no puede ser nula.");
+        }
         this.direccion = direccion;
     }
 
@@ -43,7 +43,7 @@ public class Persona {
     }
 
     public void setRut(String rut) {
-        this.rut = rut;
+        this.rut = Validador.exigirTextoNoVacio(rut, "RUT");
     }
 
     public String getTelefono() {
@@ -51,7 +51,7 @@ public class Persona {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        this.telefono = Validador.exigirTextoNoVacio(telefono, "teléfono");
     }
 
     @Override

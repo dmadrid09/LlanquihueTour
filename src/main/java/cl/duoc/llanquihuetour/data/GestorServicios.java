@@ -14,14 +14,14 @@ public class GestorServicios {
 
         List<ServicioTuristico> tours = new ArrayList<>();
 
-        tours.add(new RutaGastronomica("Sabores del sur", 4,2));
-        tours.add(new RutaGastronomica("La ruta del kuchen",6,1));
+        tours.add(new RutaGastronomica("Sabores del sur", 4, 2));
+        tours.add(new RutaGastronomica("La ruta del kuchen", 6, 1));
 
-        tours.add(new ExcursionCultural("City tour por Llanquihue",3,"Lago Llanquihue" ));
-        tours.add(new ExcursionCultural("City tour Frutillar",6,"Catedral de Frutillar"));
+        tours.add(new ExcursionCultural("City tour por Llanquihue", 3, "Lago Llanquihue"));
+        tours.add(new ExcursionCultural("City tour Frutillar", 6, "Catedral de Frutillar"));
 
-        tours.add(new PaseoLacustre("Fiesta en barco",10,"Barco Catamaran"));
-        tours.add(new PaseoLacustre("Tour Lago todos los santos",8,"Lancha Rapida"));
+        tours.add(new PaseoLacustre("Fiesta en barco", 10, "Barco Catamaran"));
+        tours.add(new PaseoLacustre("Tour Lago todos los santos", 8, "Lancha Rapida"));
 
         return tours;
     }

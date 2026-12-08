@@ -6,12 +6,11 @@ public class ServicioTuristico {
     private String nombre;
     private double duracionHoras;
 
-    public ServicioTuristico(){}
 
-    public ServicioTuristico(String nombre,double duracionHoras) {
-        Validador.exigirNumerosPositivos(duracionHoras,"duracion horas");
-        this.duracionHoras = duracionHoras;
-        this.nombre = Validador.exigirTextoNoVacio(nombre,"nombre");
+    public ServicioTuristico(String nombre, double duracionHoras) {
+        Validador.exigirNumerosPositivos(duracionHoras, "duracion horas");
+        setNombre(nombre);
+        setDuracionHoras(duracionHoras);
     }
 
     public double getDuracionHoras() {
@@ -19,6 +18,7 @@ public class ServicioTuristico {
     }
 
     public void setDuracionHoras(double duracionHoras) {
+        Validador.exigirNumerosPositivos(duracionHoras, "duración horas");
         this.duracionHoras = duracionHoras;
     }
 
@@ -27,13 +27,18 @@ public class ServicioTuristico {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        this.nombre = Validador.exigirTextoNoVacio(nombre, "nombre");
     }
 
     @Override
     public String toString() {
-        return " Duracion = " + duracionHoras +
-                " Nombre del Tour = " + nombre;
+        return " Duracion : " + duracionHoras +
+                " Nombre del Tour : " + nombre;
     }
+
+    public void mostrarInformacion() {
+        System.out.println("Servicio Turístico: " + nombre + " | Duración: " + duracionHoras + " hrs");
+    }
+
 }
 

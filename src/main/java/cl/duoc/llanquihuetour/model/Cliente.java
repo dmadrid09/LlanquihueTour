@@ -15,8 +15,8 @@ public class Cliente extends Persona {
     public Cliente(String nombre, String telefono, Direccion direccion, String rut,
                    String nacionalidad, String idioma) {
         super(nombre, telefono, direccion, rut);
-        this.nacionalidad = Validador.exigirTextoNoVacio(nacionalidad, "nacionalidad");
-        this.idioma = Validador.exigirTextoNoVacio(idioma, "idioma");
+        setNacionalidad(nacionalidad);
+        setIdioma(idioma);
     }
 
     public String getNacionalidad() {
@@ -24,7 +24,7 @@ public class Cliente extends Persona {
     }
 
     public void setNacionalidad(String nacionalidad) {
-        this.nacionalidad = nacionalidad;
+        this.nacionalidad = Validador.exigirTextoNoVacio(nacionalidad, "nacionalidad");
     }
 
     public String getIdioma() {
@@ -32,7 +32,7 @@ public class Cliente extends Persona {
     }
 
     public void setIdioma(String idioma) {
-        this.idioma = idioma;
+        this.idioma = Validador.exigirTextoNoVacio(idioma, "idioma");
     }
 
     @Override

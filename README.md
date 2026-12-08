@@ -1,4 +1,4 @@
-# 🧠 Evaluacion Formativa Semana6 "jerarquia de clases y herencia simple" – Desarrollo Orientado a Objetos I
+# 🧠 Evaluacion Formativa Seman 7 "Polimorfismo y Colecciones Genéricas" – Desarrollo Orientado a Objetos I
 
 ## 👤 Autor del proyecto
 - **Nombre completo:** Daniel Madrid Pérez
@@ -12,7 +12,9 @@
 Proyecto que inicia la digitalización para Llanquihue Tour para poder organizar sus reservas turísticas y gestionar clientes. La aplicación automatiza la carga de datos leyendo un archivo de texto plano (`clientes.txt`), estructura la información en objetos mediante Programación Orientada a Objetos, y aplica validaciones y filtros dinámicos.
 Esta semana se amplió LlanquihueTourApp incorporando una jerarquía de clases con herencia simple (extends) para modelar los distintos servicios turísticos ofrecidos
 ---
-
+Se incorporó el método mostrarInformacion() con una implementación base en la superclase ServicioTuristico.
+Se sobrescribió mostrarInformacion() utilizando la anotación @Override en las subclases RutaGastronomica, PaseoLacustre y ExcursionCultural para desplegar los atributos específicos de cada servicio.
+GestorServicios declara y retorna una colección List<ServicioTuristico> con 6 servicios turísticos instanciados manualmente (2 de cada subclase).
 ## 🧱 Estructura general del proyecto
 
 ```text

@@ -25,8 +25,8 @@ public class Validador {
     }
 
     //metodo para verificar que sean numeros positivos
-    public static void exigirNumerosPositivos (double valor, String nombreCampo){
-        if(valor <= 0){
+    public static void exigirNumerosPositivos(double valor, String nombreCampo) {
+        if (valor <= 0) {
             throw new IllegalArgumentException("el campo" + nombreCampo + "debe ser mayor a 0"
             );
         }

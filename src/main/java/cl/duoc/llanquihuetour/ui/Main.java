@@ -60,7 +60,7 @@ public class Main {
 
         System.out.println("\n===== Lista de tours disponibles =====");
         for (ServicioTuristico tour : tours) {
-            System.out.println(tour);
+            tour.mostrarInformacion();
         }
     }
 }
