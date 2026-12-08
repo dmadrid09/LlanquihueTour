@@ -8,7 +8,6 @@ public class ServicioTuristico {
 
 
     public ServicioTuristico(String nombre, double duracionHoras) {
-        Validador.exigirNumerosPositivos(duracionHoras, "duracion horas");
         setNombre(nombre);
         setDuracionHoras(duracionHoras);
     }
