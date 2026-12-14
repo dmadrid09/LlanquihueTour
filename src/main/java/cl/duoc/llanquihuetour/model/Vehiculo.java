@@ -40,9 +40,8 @@ public class Vehiculo implements Registrable {
 
     @Override
     public String mostrarResumen() {
-        return "[VEHÍCULO] " + modelo
-                + " | Patente: " + patente
-                + " | Capacidad: " + capacidadPasajeros + " pasajeros";
+        return "[VEHÍCULO] " + modelo + "\n" // usa tus atributos reales (ej. marca + " " + modelo)
+                + "  Patente: " + patente + " | Capacidad: " + capacidadPasajeros + " pasajeros";
     }
 
     @Override

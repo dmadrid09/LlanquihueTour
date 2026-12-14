@@ -89,6 +89,7 @@ public class VentanaPrincipal extends JFrame {
         salida.setEditable(false);
         salida.setLineWrap(true);
         salida.setWrapStyleWord(true);
+        salida.setMargin(new Insets(10, 12, 10, 12));
         JScrollPane scroll = new JScrollPane(salida);
 
         //Armado de la ventana

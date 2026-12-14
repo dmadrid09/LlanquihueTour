@@ -31,11 +31,11 @@ public class GestorEntidades {
             return "No hay entidades registradas en el sistema.";
         }
 
-        StringBuilder resultado = new StringBuilder();
+        StringBuilder sb = new StringBuilder();
         for (Registrable entidad : entidades) {
-            resultado.append(entidad.mostrarResumen()).append("\n");
+            sb.append(entidad.mostrarResumen()).append("\n---------------------------------------------------------\n");
         }
-        return resultado.toString();
+        return sb.toString();
     }
 
     public String generarReporte() {
@@ -72,12 +72,10 @@ public class GestorEntidades {
                 accion = "Entidad sin acción específica definida.";
             }
 
-            sb.append(entidad.mostrarResumen())
-                    .append("\n -> ")
-                    .append(accion)
-                    .append("\n\n");
+            sb.append(entidad.mostrarResumen()).append("\n");
+            sb.append("-> ").append(accion).append("\n");
+            sb.append("---------------------------------------------------------\n");
         }
-
         return sb.toString();
     }
 }

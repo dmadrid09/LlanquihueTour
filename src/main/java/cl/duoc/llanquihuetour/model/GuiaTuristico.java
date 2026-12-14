@@ -7,13 +7,13 @@ public class GuiaTuristico extends Persona implements Registrable {
     private int anosExperiencia;
 
     public GuiaTuristico(String nombre, String telefono, Direccion direccion, String rut,
-                         String idiomasDisponibles, int aniosExperiencia) {
+                         String idiomasDisponibles, int anosExperiencia) {
         super(nombre, telefono, direccion, rut);
-        setIdiomasDisponibles(idiomasDisponibles); // <-- Pasa el parámetro, NO this.idiomasDisponibles
-        setAniosExperiencia(aniosExperiencia);
+        setIdiomasDisponibles(idiomasDisponibles);
+        setAnosExperiencia(anosExperiencia);
     }
 
-    public String getidiomasDisponibles() {
+    public String getIdiomasDisponibles() {
         return idiomasDisponibles;
     }
 
@@ -25,20 +25,19 @@ public class GuiaTuristico extends Persona implements Registrable {
         return anosExperiencia;
     }
 
-    public void setAniosExperiencia(int aniosExperiencia) {
-        if (aniosExperiencia < 0) {
+    public void setAnosExperiencia(int anosExperiencia) {
+        if (anosExperiencia < 0) {
             throw new IllegalArgumentException("El campo 'años de experiencia' no puede ser negativo.");
         }
-        this.anosExperiencia = aniosExperiencia;
+        this.anosExperiencia = anosExperiencia;
     }
 
     @Override
     public String mostrarResumen() {
-        return "[GUÍA TURÍSTICO] " + getNombre()
-                + " | RUT: " + getRut()
-                + " | Tel: " + getTelefono()
-                + " | Especialidad: " + idiomasDisponibles
-                + " | Experiencia: " + anosExperiencia + " años";
+        return "[GUÍA TURÍSTICO] " + getNombre() + "  (RUT: " + getRut() + ")\n"
+                + "  Tel: " + getTelefono() + " | Idiomas: " + idiomasDisponibles
+                + " | Experiencia: " + anosExperiencia + " años\n"
+                + "  Dirección: " + getDireccion();
     }
 
     @Override

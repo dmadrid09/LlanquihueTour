@@ -31,13 +31,10 @@ public class ColaboradorExterno extends Persona implements Registrable {
 
     @Override
     public String mostrarResumen() {
-        return "[COLABORADOR EXTERNO] " + getNombre()
-                + " | RUT: " + getRut()
-                + " | Empresa: " + empresa
-                + " | Rubro: " + rubroServicio
-                + " | Tel: " + getTelefono();
+        return "[COLABORADOR EXTERNO] " + getNombre() + "  (RUT: " + getRut() + ")\n"
+                + "  Tel: " + getTelefono() + " | Empresa: " + empresa + " | Rubro: " + rubroServicio + "\n"
+                + "  Dirección: " + getDireccion();
     }
-
     @Override
     public String toString() {
         return mostrarResumen();
