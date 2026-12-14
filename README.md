@@ -9,36 +9,43 @@
 ---
 
 ## 📘 Descripción general del sistema
-Proyecto que inicia la digitalización para Llanquihue Tour para poder organizar sus reservas turísticas y gestionar clientes. La aplicación automatiza la carga de datos leyendo un archivo de texto plano (`clientes.txt`), estructura la información en objetos mediante Programación Orientada a Objetos, y aplica validaciones y filtros dinámicos.
-Esta semana se amplió LlanquihueTourApp incorporando una jerarquía de clases con herencia simple (extends) para modelar los distintos servicios turísticos ofrecidos
----
-Se incorporó el método mostrarInformacion() con una implementación base en la superclase ServicioTuristico.
-Se sobrescribió mostrarInformacion() utilizando la anotación @Override en las subclases RutaGastronomica, PaseoLacustre y ExcursionCultural para desplegar los atributos específicos de cada servicio.
-GestorServicios declara y retorna una colección List<ServicioTuristico> con 6 servicios turísticos instanciados manualmente (2 de cada subclase).
+
+**Llanquihue Tour** es una aplicación de escritorio diseñada para apoyar la gestión operativa de una agencia de turismo en la Región de Los Lagos. El sistema permite centralizar la información de clientes, servicios y recursos de trabajo en un solo lugar:
+
+* **Gestión de clientes:** Carga la nómina de clientes agendados, muestra sus datos principales y permite filtrar rápidamente a los clientes de nacionalidad chilena.
+* **Catálogo de servicios turísticos:** Organiza y despliega la oferta disponible de la agencia, incluyendo rutas gastronómicas, excursiones culturales y paseos lacustres.
+* **Registro y control de recursos:** Cuenta con una ventana gráfica intuitiva para ingresar nuevos guías turísticos, vehículos y colaboradores externos, validando que no falten datos ni se ingresen valores incorrectos.
+* **Consultas y reportes operativos:** Permite visualizar un resumen general de todos los registros o generar un reporte detallado con recomendaciones de asignación según cada tipo de recurso (disponibilidad de guías por experiencia, capacidad de los vehículos y coordinación con proveedores externos).
 ## 🧱 Estructura general del proyecto
 
 ```text
 src/main/
 ├── java/cl/duoc/llanquihuetour/
-│   ├── model/
-│   │   ├── Direccion.java          # Entidad de dirección (composición)
-│   │   ├── Persona.java            # Superclase base con atributos comunes de persona
-│   │   ├── Cliente.java            # Subclase que hereda de Persona
-│   │   ├── ServicioTuristico.java  # Superclase con nombre y duracionHoras
-│   │   ├── RutaGastronomica.java   # Subclase con numeroDeParadas
-│   │   ├── PaseoLacustre.java      # Subclase con tipoEmbarcacion
-│   │   └── ExcursionCultural.java  # Subclase con lugarHistorico
-│   ├── data/
-│   │   ├── GestorDatos.java        # Lectura UTF-8 de clientes.txt, control de errores y duplicados
-│   │   └── GestorServicios.java    # Instanciación de servicios turísticos 
-│   ├── service/
-│   │   └── GestorClientes.java     # Lógica de negocio (listado y filtrado por nacionalidad)
-│   ├── util/
-│   │   └── Validador.java          # Reglas de validación reutilizables centralizadas
-│   └── ui/
-│       └── Main.java               # Punto de entrada y coordinación por consola
+│   ├── model/          # Entidades del dominio, herencia, composición e interfaz Registrable
+│   │   ├── Persona.java
+│   │   ├── Cliente.java
+│   │   ├── Direccion.java
+│   │   ├── ServicioTuristico.java
+│   │   ├── RutaGastronomica.java
+│   │   ├── ExcursionCultural.java
+│   │   ├── PaseoLacustre.java
+│   │   ├── Registrable.java
+│   │   ├── GuiaTuristico.java
+│   │   ├── ColaboradorExterno.java
+│   │   └── Vehiculo.java
+│   ├── data/           # Carga de datos y gestión de colecciones polimórficas
+│   │   ├── GestorDatos.java
+│   │   ├── GestorServicios.java
+│   │   └── GestorEntidades.java
+│   ├── service/        # Reglas de negocio y filtros desacoplados de la vista
+│   │   └── GestorClientes.java
+│   ├── util/           # Validaciones centralizadas y reutilizables
+│   │   └── Validador.java
+│   └── ui/             # Punto de entrada e interfaz gráfica (Java Swing)
+│       ├── Main.java
+│       └── VentanaPrincipal.java
 └── resources/
-    └── clientes.txt                # Archivo fuente de datos de clientes
+    └── clientes.txt    # Archivo de entrada con registros de clientes
    ``` 
 Abrir el proyecto utilizando el entorno de desarrollo IntelliJ IDEA.
 
