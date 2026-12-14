@@ -27,8 +27,6 @@ public class ExcursionCultural extends ServicioTuristico {
 
     @Override
     public void mostrarInformacion() {
-        System.out.println("Excursión Cultural: " + getNombre()
-                + " | Duración: " + getDuracionHoras() + " hrs"
-                + " | Lugar Histórico: " + lugarHistorico);
+        System.out.println(toString());
     }
 }

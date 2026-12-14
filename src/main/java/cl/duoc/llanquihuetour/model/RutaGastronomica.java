@@ -28,8 +28,6 @@ public class RutaGastronomica extends ServicioTuristico {
 
     @Override
     public void mostrarInformacion() {
-        System.out.println("Ruta Gastronómica: " + getNombre()
-                + " | Duración: " + getDuracionHoras() + " hrs"
-                + " | Número de Paradas: " + numeroParadas);
+        System.out.println(toString());
     }
 }

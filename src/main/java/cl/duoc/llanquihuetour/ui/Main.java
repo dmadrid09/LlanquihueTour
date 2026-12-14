@@ -56,11 +56,11 @@ public class Main {
 
         //Aca cargamos los tours
         GestorServicios gestorServicios = new GestorServicios();
-        List<ServicioTuristico> tours = gestorServicios.crearServicios();
+        List<ServicioTuristico> servicios = gestorServicios.crearServicios();
 
         System.out.println("\n===== Lista de tours disponibles =====");
-        for (ServicioTuristico tour : tours) {
-            tour.mostrarInformacion();
+        for (ServicioTuristico servicio : servicios) {
+            servicio.mostrarInformacion();
         }
     }
 }

@@ -2,7 +2,8 @@ package cl.duoc.llanquihuetour.model;
 
 import cl.duoc.llanquihuetour.util.Validador;
 
-public class ServicioTuristico {
+// Clase abstracta para ServicioTuristico
+public abstract class ServicioTuristico {
     private String nombre;
     private double duracionHoras;
 
@@ -29,15 +30,11 @@ public class ServicioTuristico {
         this.nombre = Validador.exigirTextoNoVacio(nombre, "nombre");
     }
 
+    public abstract void mostrarInformacion();
+
     @Override
     public String toString() {
-        return " Duracion : " + duracionHoras +
-                " Nombre del Tour : " + nombre;
-    }
+        return nombre + " | Duración: " + duracionHoras + " hrs";
 
-    public void mostrarInformacion() {
-        System.out.println("Servicio Turístico: " + nombre + " | Duración: " + duracionHoras + " hrs");
     }
-
 }
-
